@@ -1,0 +1,5 @@
+# Coolify configuration
+version: "1.0"
+services:
+  - backend
+  - frontend

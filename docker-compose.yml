@@ -1,0 +1,51 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: watermark-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - upload-data:/app/uploads
+      - output-data:/app/outputs
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+      - MAX_CONTENT_LENGTH=524288000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: watermark-frontend
+    ports:
+      - "80:80"
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://backend:5000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+volumes:
+  upload-data:
+    driver: local
+  output-data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

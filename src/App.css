@@ -1,0 +1,89 @@
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.upload-section {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.upload-section input[type="file"] {
+  padding: 10px;
+  font-size: 16px;
+}
+
+.video-section {
+  margin-top: 30px;
+}
+
+.video-section h2 {
+  text-align: center;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.video-container {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.video-container video {
+  max-width: 100%;
+  display: block;
+}
+
+.video-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.coordinates {
+  text-align: center;
+  margin: 20px 0;
+  font-family: monospace;
+  color: #666;
+}
+
+.submit-button {
+  display: block;
+  margin: 20px auto;
+  padding: 15px 40px;
+  font-size: 18px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+.submit-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.progress {
+  text-align: center;
+  color: #4CAF50;
+  font-weight: bold;
+  margin-top: 10px;
+}
