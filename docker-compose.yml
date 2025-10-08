@@ -5,8 +5,6 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: watermark-backend
-    ports:
-      - "5000:5000"
     volumes:
       - upload-data:/app/uploads
       - output-data:/app/outputs
@@ -29,8 +27,6 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: watermark-frontend
-    ports:
-      - "3000:3000"
     environment:
       - VITE_API_URL=${VITE_API_URL:-http://backend:5000}
     depends_on:
