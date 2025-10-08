@@ -5,6 +5,8 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: watermark-backend
+    ports:
+      - "5000:5000"
     volumes:
       - upload-data:/app/uploads
       - output-data:/app/outputs
