@@ -117,6 +117,10 @@ def remove_watermark_endpoint():
         print(f"Error: {str(e)}")
         return jsonify({'error': str(e)}), 500
 
+@app.route('/')
+def index():
+    return jsonify({'message': 'Watermark Remover API', 'status': 'running'})
+
 @app.route('/api/health', methods=['GET'])
 def health():
     return jsonify({'status': 'ok'})
