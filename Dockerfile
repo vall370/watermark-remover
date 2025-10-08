@@ -22,6 +22,6 @@ RUN npm run build
 # Install serve to serve the static files
 RUN npm install -g serve
 
-EXPOSE 80
+EXPOSE 3000
 
 CMD ["serve", "-s", "dist", "-l", "3000"]
